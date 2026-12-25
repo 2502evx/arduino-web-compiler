@@ -401,6 +401,17 @@ jobs:
           fi
 
           echo "Compiling for $FQBN..."
+          - name: Install Arduino libraries
+  run: |
+    arduino-cli lib update-index
+    arduino-cli lib install \
+      "Adafruit SHT31 Library" \
+      "Adafruit ADS1X15" \
+      "Adafruit GFX Library" \
+      "Adafruit BusIO" \
+      "BH1750" \
+      "OneWire" \
+      "DallasTemperature"
           arduino-cli compile --fqbn "$FQBN" --output-dir ./out --export-binaries build_sketch
           echo "Compilation successful"
           echo "=== Output files ==="
