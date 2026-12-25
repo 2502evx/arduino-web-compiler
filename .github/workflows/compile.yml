@@ -401,6 +401,10 @@ jobs:
           fi
 
           echo "Compiling for $FQBN..."
+          - name: Install Arduino_GFX
+        run: |
+          arduino-cli lib update-index
+          arduino-cli lib install "GFX Library for Arduino"
           arduino-cli compile --fqbn "$FQBN" --output-dir ./out --export-binaries build_sketch
           echo "Compilation successful"
           echo "=== Output files ==="
